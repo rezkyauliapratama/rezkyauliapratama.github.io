@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezky Aulia Pratama - Solution Architect | Cloud-Native, SRE, Agentic AI</title>
+<meta name="description" content="Personal website & portfolio of Rezky Aulia Pratama - Solution Architect at Bank Sinarmas. Cloud-Native, SRE, and Agentic AI. Kubernetes, Go, RAG, and MCP-powered systems.">
+<meta property="og:title" content="Rezky Aulia Pratama - Solution Architect">
+<meta property="og:description" content="Cloud-Native, SRE, and Agentic AI. Go microservices on Kubernetes, Temporal workflows, Kafka/Flink pipelines.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rezkyauliapratama.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+<style>
+  :root {
+    --navy: #0f172a;
+    --navy-light: #1e293b;
+    --accent: #2563eb;
+    --accent-light: #3b82f6;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  nav .inner {
+    max-width: 960px; margin: 0 auto; padding: 12px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  nav .brand { color: #fff; font-weight: 700; font-size: 0.95rem; }
+  nav .brand span { color: var(--accent-light); }
+  nav ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; }
+  nav ul a { color: #cbd5e1; font-size: 0.85rem; font-weight: 500; }
+  nav ul a:hover { color: #fff; text-decoration: none; }
+
+  /* Hero */
+  header.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%);
+    color: #fff; text-align: center; padding: 56px 20px 48px;
+  }
+  .hero img {
+    width: 150px; height: 150px; object-fit: cover;
+    border-radius: 50%; border: 4px solid rgba(255,255,255,0.25);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35); margin-bottom: 18px;
+  }
+  .hero h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+  .hero .subtitle {
+    margin-top: 8px; font-size: 1.05rem; color: #93c5fd; font-weight: 500;
+  }
+  .hero .tagline {
+    max-width: 640px; margin: 16px auto 0; font-size: 0.92rem; color: #cbd5e1;
+  }
+  .hero .contact-links {
+    margin-top: 22px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  }
+  .hero .contact-links a {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12); color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .hero .contact-links a:hover { background: rgba(255,255,255,0.22); text-decoration: none; }
+
+  /* Layout */
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 60px; }
+  section { margin-bottom: 44px; }
+  h2.section-title {
+    font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em;
+    color: var(--navy); margin-bottom: 18px; padding-bottom: 8px;
+    border-bottom: 3px solid var(--accent); display: inline-block;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px; margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 10px; }
+  .card ul { padding-left: 20px; }
+  .card li { margin-bottom: 6px; font-size: 0.92rem; }
+  .muted { color: var(--muted); font-size: 0.88rem; }
+
+  /* Grid helpers */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  /* Experience */
+  .job .job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+  .job .job-head h3 { margin-bottom: 2px; }
+  .job .period {
+    font-size: 0.8rem; font-weight: 600; color: var(--accent);
+    background: #eff6ff; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .job .company { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; }
+
+  /* Skills */
+  .skill-card h3 { font-size: 0.92rem; margin-bottom: 8px; color: var(--accent); }
+  .skill-card ul { list-style: none; padding: 0; }
+  .skill-card li {
+    font-size: 0.85rem; color: var(--text); padding: 5px 10px;
+    background: #f1f5f9; border-radius: 6px; margin-bottom: 6px;
+    border-left: 3px solid var(--accent-light);
+  }
+
+  /* Certs */
+  .cert-list li { font-size: 0.92rem; margin-bottom: 8px; }
+  .cert-badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 600;
+    color: var(--accent); background: #eff6ff;
+    border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+  }
+
+  /* Writing */
+  .writing-item { display: flex; gap: 12px; align-items: flex-start; }
+  .writing-item .icon { font-size: 1.2rem; line-height: 1.4; }
+  .writing-item p { font-size: 0.92rem; }
+  .writing-item .tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 600;
+    color: var(--muted); background: #f1f5f9; padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+  }
+
+  /* Portfolio */
+  .port-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .port-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; text-align: center; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .port-card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+  .port-card .emoji { font-size: 1.8rem; }
+  .port-card h3 { font-size: 0.95rem; margin: 10px 0 4px; }
+  .port-card p { font-size: 0.8rem; color: var(--muted); }
+
+  footer {
+    text-align: center; padding: 28px 20px; font-size: 0.82rem;
+    color: var(--muted); border-top: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  @media (max-width: 720px) {
+    .grid-2, .grid-3, .port-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    .hero h1 { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="brand">Rezky<span>.dev</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <img src="assets/01_Head_png.png" alt="Rezky Aulia Pratama">
+  <h1>Rezky Aulia Pratama</h1>
+  <div class="subtitle">Solution Architect | Cloud-Native · SRE · Agentic AI</div>
+  <p class="tagline">
+    Building agentic AI systems on reliable cloud infrastructure. 11+ years engineering
+    distributed systems where failure is not an option - payments in milliseconds,
+    real-time fraud detection, and reliability designed from the ground up.
+  </p>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/rezkyauliapratama/" target="_blank" rel="noopener">🔗 LinkedIn</a>
+    <a href="mailto:rezkyauliapratama@gmail.com">✉️ Email</a>
+    <a href="https://medium.com/@rezkyauliapratama" target="_blank" rel="noopener">📝 Medium</a>
+    <a href="https://github.com/rezkyauliapratama" target="_blank" rel="noopener">💻 GitHub</a>
+  </div>
+</header>
+
+<main>
+
+  <section id="about">
+    <h2 class="section-title">Profile</h2>
+    <div class="card">
+      <p style="font-size:0.95rem;">
+        Cloud-native infrastructure was my foundation. Site Reliability Engineering hardened my instincts.
+        Today I build the next layer - agentic AI systems that make financial infrastructure intelligent,
+        resilient, and self-aware. Across 11+ years I have engineered distributed systems where failure is
+        not an option: payments that clear in milliseconds, near real-time fraud detection, and reliability
+        designed from the ground up rather than bolted on. As Solution Architect at Bank Sinarmas I lead
+        enterprise architecture for Digital Banking, Branch Banking, and Middleware Systems. Earlier, I hardened
+        crypto-exchange infrastructure at Pintu and built payment, settlement, and mobile systems at DANA
+        Indonesia. My work sits at the intersection of cloud architecture, SRE, and applied AI - Go microservices
+        on Kubernetes (GKE/EKS), Temporal-orchestrated financial workflows, and high-throughput Kafka/Flink pipelines.
+      </p>
+    </div>
+  </section>
+
+  <section id="excellence">
+    <h2 class="section-title">Technical Excellence</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>🧠 Applied AI &amp; Agentic Systems - 2026 Focus</h3>
+        <ul>
+          <li>Designing LLM-powered agents on the MCP protocol - a Fraud Detection Agent and an Ops Copilot targeting production banking</li>
+          <li>Building RAG pipelines from scratch (chunker, embedder, vector store, retriever, generator) over a banking-domain knowledge base</li>
+          <li>Integrating multi-provider LLMs (AWS Bedrock, DeepSeek) into IT-resilience and automation workflows</li>
+          <li>Authoring the "GenAI in Practice" article series with companion open-source code</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>☁️ Cloud Architecture Achievements</h3>
+        <ul>
+          <li>Designed and implemented high-availability systems achieving 99.99% uptime</li>
+          <li>Optimized cloud resources to reduce infrastructure costs by 40%</li>
+          <li>Built scalable architectures processing millions of daily transactions</li>
+          <li>Deployed critical financial services with zero downtime</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🛠️ Site Reliability Engineering Impact</h3>
+        <ul>
+          <li>Implemented enterprise-wide monitoring using Prometheus and Grafana</li>
+          <li>Automated incident response to reduce MTTR by 60%</li>
+          <li>Enhanced deployment reliability by 85% through GitOps practices</li>
+          <li>Developed disaster recovery protocols with RPO &lt; 15 minutes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="section-title">Recent Work Experience</h2>
+
+    <div class="card job">
+      <div class="job-head">
+        <h3>Solution Architect Specialist · Dept. Head, Enterprise Architecture</h3>
+        <span class="period">2023 - Present</span>
+      </div>
+      <div class="company">Bank Sinarmas - leading solution and technical architecture for Digital Banking, Branch Banking, and Middleware Systems</div>
+      <ul>
+        <li>Designing robust, reliable technical solutions and reviewing application impact across the estate</li>
+        <li>Defining and implementing IT-resilience strategies and database maturity assessments</li>
+        <li>Producing C4 architecture diagrams and TOGAF-aligned governance artifacts</li>
+        <li>Driving AI governance and applied GenAI initiatives (RAG pipelines, LLM agents) for banking use cases</li>
+        <li>Conducting technical studies and Architecture Review Board evaluations</li>
+      </ul>
+    </div>
+
+    <div class="card job">
+      <div class="job-head">
+        <h3>Senior Site Reliability Engineer</h3>
+        <span class="period">2022 - 2023</span>
+      </div>
+      <div class="company">Pintu - Indonesia's leading cryptocurrency exchange; hardened the infrastructure behind a high-growth trading platform</div>
+      <ul>
+        <li>Operating Kubernetes (EKS) with Istio and Emissary gateway across core trading and finance services</li>
+        <li>Building reliable CI/CD with GitHub Actions and ArgoCD, plus Terraform/Ansible automation</li>
+        <li>Running zero-fault-tolerance Redpanda (Kafka) and Temporal workflow infrastructure</li>
+        <li>Standing up Prometheus, Thanos, Loki, and Grafana for near real-time observability</li>
+      </ul>
+    </div>
+
+    <div class="card job">
+      <div class="job-head">
+        <h3>Software Development Engineer Lead</h3>
+        <span class="period">2019 - 2022</span>
+      </div>
+      <div class="company">DANA Indonesia - digital payments platform; grew from mobile engineering into backend and DevOps leadership</div>
+      <ul>
+        <li>Designing infrastructure on GKE with Istio service mesh and ELK/Prometheus observability</li>
+        <li>Operating Kafka and Flink pipelines for distributed, high-throughput processing</li>
+        <li>Building Python settlement services (PostgreSQL to CSV to SFTP) used across multiple products</li>
+        <li>Adopting Tekton CI and ArgoCD with trunk-based GitOps across 4+ products</li>
+        <li>Progressed from Senior Software Engineer (mobile, Kotlin/MVVM) to Lead for backend and, ultimately, DevOps/SRE</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2 class="section-title">Certifications &amp; Credentials</h2>
+    <div class="card">
+      <ul class="cert-list">
+        <li>CKA - Certified Kubernetes Administrator <span class="cert-badge">Linux Foundation</span></li>
+        <li>Professional Cloud Architect <span class="cert-badge">Google Cloud</span></li>
+        <li>TOGAF Enterprise Architecture Foundation <span class="cert-badge">The Open Group</span></li>
+        <li>COBIT 2019 Foundation <span class="cert-badge">ISACA</span></li>
+        <li>LLM Engineering: AI, LLMs &amp; Agents <span class="cert-badge">Udemy</span></li>
+        <li>AWS AI &amp; ML Scholars 2026 + AI Practitioner <span class="cert-badge">Udacity</span></li>
+      </ul>
+      <p class="muted" style="margin-top:10px;">31 credentials in total - full list on <a href="https://www.credly.com/users/rezky-aulia-pratama" target="_blank" rel="noopener">Credly</a></p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="card">
+      <h3>Politeknik Caltex Riau</h3>
+      <p class="muted">Bachelor's degree, Information Technology (2009 - 2013)</p>
+    </div>
+  </section>
+
+  <section id="writing">
+    <h2 class="section-title">Featured Writing</h2>
+    <div class="card">
+      <div class="writing-item" style="margin-bottom:14px;">
+        <div class="icon">📄</div>
+        <div>
+          <p><strong>RAG Foundation</strong> <span class="tag">Article Series</span></p>
+          <p class="muted">Why LLMs need retrieval in production, the five RAG components, and a from-scratch build for banking compliance</p>
+        </div>
+      </div>
+      <div class="writing-item" style="margin-bottom:14px;">
+        <div class="icon">📄</div>
+        <div>
+          <p><strong>ClickHouse: A Deep Dive into Modern Real-Time Analytics</strong> <span class="tag">Medium</span></p>
+          <p class="muted">ClickHouse vs MySQL for analytical queries</p>
+        </div>
+      </div>
+      <div class="writing-item" style="margin-bottom:14px;">
+        <div class="icon">📄</div>
+        <div>
+          <p><strong>Implementing ABAC with Ory Keto</strong> <span class="tag">Medium</span></p>
+          <p class="muted">Relationship tuples following the Google Zanzibar model</p>
+        </div>
+      </div>
+      <div class="writing-item">
+        <div class="icon">📄</div>
+        <div>
+          <p><strong>Kafka 101 and The 7 R's of Cloud Migration</strong> <span class="tag">LinkedIn</span></p>
+          <p class="muted">Published on LinkedIn</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <div class="grid-2">
+      <div class="card skill-card">
+        <h3>🤖 AI &amp; Agentic Systems</h3>
+        <ul>
+          <li>Agentic AI Development (MCP)</li>
+          <li>Large Language Models (LLM)</li>
+          <li>Retrieval-Augmented Generation (RAG)</li>
+          <li>Prompt Engineering</li>
+          <li>Generative AI</li>
+          <li>AI Governance</li>
+        </ul>
+      </div>
+      <div class="card skill-card">
+        <h3>☁️ Cloud Infrastructure</h3>
+        <ul>
+          <li>AWS Cloud Architecture and Services</li>
+          <li>Google Cloud Platform (GCP)</li>
+          <li>Infrastructure as Code (IaC)</li>
+          <li>High Availability System Design</li>
+          <li>Disaster Recovery Planning</li>
+        </ul>
+      </div>
+      <div class="card skill-card">
+        <h3>🔄 DevOps &amp; SRE</h3>
+        <ul>
+          <li>Kubernetes Administration</li>
+          <li>Docker Containerization</li>
+          <li>CI/CD Pipeline Implementation</li>
+          <li>Prometheus &amp; Grafana Monitoring</li>
+          <li>Jenkins Automation</li>
+          <li>GitOps Practices</li>
+        </ul>
+      </div>
+      <div class="card skill-card">
+        <h3>💻 Programming &amp; Development</h3>
+        <ul>
+          <li>Golang (Backend Development)</li>
+          <li>Python</li>
+          <li>Shell Scripting</li>
+          <li>RESTful API Design</li>
+          <li>Microservices Architecture</li>
+          <li>Version Control (Git)</li>
+        </ul>
+      </div>
+      <div class="card skill-card">
+        <h3>🔐 Security &amp; Compliance</h3>
+        <ul>
+          <li>Cloud Security Architecture</li>
+          <li>Financial Services Compliance</li>
+          <li>Encryption Implementation</li>
+          <li>Security Best Practices</li>
+          <li>Access Management</li>
+        </ul>
+      </div>
+      <div class="card skill-card">
+        <h3>🏗️ System Design</h3>
+        <ul>
+          <li>Distributed Systems</li>
+          <li>Event Streaming (Kafka / Flink)</li>
+          <li>Workflow Orchestration (Temporal.io)</li>
+          <li>Database Design</li>
+          <li>System Scalability</li>
+          <li>Load Balancing &amp; Caching</li>
+        </ul>
+      </div>
+      <div class="card skill-card">
+        <h3>🧭 Leadership &amp; Communication</h3>
+        <ul>
+          <li>Enterprise Architecture (TOGAF)</li>
+          <li>Technical Writing</li>
+          <li>Team Mentorship</li>
+          <li>Architecture Planning</li>
+          <li>Cross-functional Collaboration</li>
+          <li>Knowledge Sharing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2 class="section-title">Portfolio</h2>
+    <div class="port-grid">
+      <div class="port-card">
+        <div class="emoji">🚀</div>
+        <h3>Milestones</h3>
+        <p>Career milestones &amp; achievements timeline</p>
+        <p style="margin-top:8px;"><a href="https://rezkyauliapratama.notion.site/98138e4d4dd2485b9ef267f545625c85?v=10f960f5de134025837849304eb98b75&pvs=18" target="_blank" rel="noopener">View on Notion →</a></p>
+      </div>
+      <div class="port-card">
+        <div class="emoji">🎓</div>
+        <h3>Certification &amp; Course</h3>
+        <p>31 credentials across cloud, K8s, and AI/LLM</p>
+        <p style="margin-top:8px;"><a href="https://www.credly.com/users/rezky-aulia-pratama" target="_blank" rel="noopener">View on Credly →</a></p>
+      </div>
+      <div class="port-card">
+        <div class="emoji">📚</div>
+        <h3>Book &amp; Paper</h3>
+        <p>Reading list &amp; technical references</p>
+        <p style="margin-top:8px;"><a href="https://rezkyauliapratama.notion.site/p" target="_blank" rel="noopener">View on Notion →</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Rezky Aulia Pratama · Built with GitHub Pages</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
