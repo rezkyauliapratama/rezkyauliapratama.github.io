@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} · Rezky Aulia Pratama</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rezky Aulia Pratama">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{% if page.og_image %}<meta property="og:image" content="{{ page.og_image | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">{% endif %}
+<meta name="twitter:card" content="{% if page.og_image %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ page.title }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<link rel="alternate" type="application/rss+xml" title="Rezky Aulia Pratama" href="/feed.xml">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }}{% if page.og_image %},"image":"{{ page.og_image | absolute_url }}"{% endif %},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","author":{"@type":"Person","name":"Rezky Aulia Pratama","url":"https://rezkyaulia.dev/"},"mainEntityOfPage":"{{ page.url | absolute_url }}","isPartOf":{"@type":"WebSite","name":"Rezky Aulia Pratama","url":"https://rezkyaulia.dev/"}}
+</script>
+</head>
+<body class="post">
+<a class="skip" href="#content">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="/">REZKY AULIA PRATAMA</a>
+  <nav aria-label="Site">
+    <a href="/#writing">Writing</a>
+    <a href="/#showcase">Showcase</a>
+    <a href="/#lab">Lab</a>
+    <a href="/assets/files/rezky-aulia-cv-2027.pdf">CV</a>
+  </nav>
+</header>
+<main id="content" class="post-grid">
+  <article>
+    <p class="crumb"><a href="/#writing">Writing</a> / {{ page.date | date: "%Y" }} / {{ page.slug }}</p>
+    {% if page.tags and page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    <p class="dek">{{ page.description }}</p>
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %b %Y" }}</time> · {{ page.content | number_of_words }} words · ~{{ page.content | number_of_words | divided_by: 200 }} min read</p>
+    <div class="body">
+{{ content }}
+    </div>
+    <footer class="post-end">
+      <p class="author-note">Rezky Aulia Pratama is a solution architect in regulated banking, working on AI evaluation, compensation-proof payment systems, and controls an auditor can read. <a href="/">More here</a>.</p>
+      <button class="copylink mono" type="button" data-url="{{ page.url | absolute_url }}">copy link</button>
+    </footer>
+    <nav class="prevnext" aria-label="Other articles">
+      {% if page.previous.url %}<a class="prev" href="{{ page.previous.url }}"><span class="mono">previous</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.next.url %}<a class="next" href="{{ page.next.url }}"><span class="mono">next</span>{{ page.next.title }}</a>{% endif %}
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-title mono">On this page</p>
+    <ul></ul>
+  </aside>
+</main>
+<footer class="site-footer mono">
+  <span><a href="mailto:hello@rezkyaulia.dev">email</a></span>
+  <span><a href="https://www.linkedin.com/in/rezkyauliapratama/">linkedin</a></span>
+  <span><a href="https://github.com/rezkyauliapratama">github</a></span>
+  <span><a href="https://medium.com/@rezkyauliapratama">medium</a></span>
+  <span>last updated {{ site.time | date: "%Y-%m" }}</span>
+</footer>
+<script>
+(function () {
+  var d = document;
+  d.querySelectorAll('.body pre').forEach(function (p) {
+    var b = d.createElement('button');
+    b.type = 'button'; b.className = 'copy mono'; b.textContent = 'copy';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(p.innerText).then(function () {
+        b.textContent = 'copied';
+        setTimeout(function () { b.textContent = 'copy'; }, 1500);
+      });
+    });
+    p.prepend(b);
+  });
+  var hs = d.querySelectorAll('.body h2'), ul = d.querySelector('.toc ul'), aside = d.querySelector('.toc');
+  if (ul && hs.length > 3) {
+    hs.forEach(function (h, i) {
+      if (!h.id) { h.id = 's' + i; }
+      var li = d.createElement('li'), a = d.createElement('a');
+      a.href = '#' + h.id; a.textContent = h.textContent;
+      li.appendChild(a); ul.appendChild(li);
+    });
+  } else if (aside) { aside.style.display = 'none'; }
+  var cl = d.querySelector('.copylink');
+  if (cl) cl.addEventListener('click', function () {
+    navigator.clipboard.writeText(cl.dataset.url).then(function () {
+      cl.textContent = 'copied';
+      setTimeout(function () { cl.textContent = 'copy link'; }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

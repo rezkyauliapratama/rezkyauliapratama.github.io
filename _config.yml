@@ -1,0 +1,16 @@
+title: Rezky Aulia Pratama
+description: AI evaluation and governance for regulated banking. Proof over promises.
+url: https://rezkyaulia.dev
+baseurl: ""
+permalink: /writing/:title.html
+future: true
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+exclude:
+  - README.md
