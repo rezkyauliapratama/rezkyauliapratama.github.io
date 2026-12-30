@@ -1,6 +1,6 @@
 ---
 title: Rezky Aulia Pratama | AI Evaluation & Governance for Regulated Banking
-description: Solution architect in regulated banking. AI evaluation harnesses, compensation-proof payment systems, and governance controls an auditor can read. Proof over promises.
+description: Solution architect in regulated banking: compensation-proof payment systems, AI governance decisions recorded in writing, and controls an auditor can read. Proof over promises.
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -43,9 +43,9 @@ description: Solution architect in regulated banking. AI evaluation harnesses, c
 
   <section class="hero-home" id="top">
     <span class="chip">open to: AI evaluation &amp; governance roles, regional or international</span>
-    <h1>I build AI systems that reach production with evidence.</h1>
-    <p class="tag">Solution Architect | AI Engineering, Evaluation &amp; Governance for Regulated Banking. Evaluations that measure systems, observability that watches them, and controls that satisfy auditors.</p>
-    <p class="tag">Cloud-native infrastructure was my foundation; operating payments at scale hardened it. Today, as Solution Architect at Bank Sinarmas, I lead enterprise architecture for Digital Banking, Branch Banking, and Middleware Systems, and I run open experiments on the question that decides AI projects in 2027: can you prove the system works, measurably, before and after it ships? Everything below links to a public artifact you can inspect.</p>
+    <h1>I build systems that prove themselves before production.</h1>
+    <p class="tag">Solution Architect | AI Engineering, Evaluation &amp; Governance for Regulated Banking. Deterministic failure paths, written decision boundaries, and controls that satisfy auditors.</p>
+    <p class="tag">Cloud-native infrastructure was my foundation; operating payments at scale hardened it. Today, as Solution Architect at Bank Sinarmas, I lead enterprise architecture for Digital Banking, Branch Banking, and Middleware Systems. The question I chase in 2027: can you prove an AI system works, measurably, before and after it ships? The fixture below practices that discipline on payments, where the AI boundary is a written decision rather than shipped model code: ADR-003 keeps approve and deny deterministic and leaves explanation to an LLM that never touches the decision path. Everything here links to a public artifact you can inspect.</p>
     <div class="cta">
       <a class="ghost" href="https://github.com/rezkyauliapratama" rel="noopener">GitHub</a>
       <a class="ghost" href="https://www.linkedin.com/in/rezkyauliapratama/" rel="noopener">LinkedIn</a>
@@ -62,6 +62,7 @@ description: Solution architect in regulated banking. AI evaluation harnesses, c
   <section id="showcase">
     <h2>Proof over promises: payment-portfolio</h2>
     <p class="lede">A payment system you can break on purpose. Six Go services in one compose file: gateway, account service, double-entry ledger, fee service, a simulated interbank rail, and notification with local mail capture. Failure paths are scripted and recorded; the rail fails deterministically, holds are released, journals are reversed, and unbalanced entries are rejected at commit time by the database itself.</p>
+    <p class="lede"><b>Where is the AI in this fixture?</b> Nowhere, by decision: zero lines of model code ship here. <a href="https://github.com/rezkyauliapratama/payment-portfolio/blob/main/docs/adr/ADR-003-llm-explains-never-decides.md" rel="noopener">ADR-003</a> records the boundary instead: financial decisioning stays deterministic and testable, while an LLM may explain review-queue items for humans and auditors, never on the decision path. My AI evidence today is governance-shaped: ISO/IEC 42001 Lead Implementer and LLM Zoomcamp 2026 (AI evaluation) under Certifications, the RAG series under Writing, and bank-side AI governance work under Experience.</p>
     <figure class="diagram">
       <svg viewBox="0 0 900 320" role="img" aria-labelledby="diag-title">
         <title id="diag-title">payment-portfolio architecture: client calls payment-gateway, which orchestrates account, fee, ledger, and rail services; notification captures mail locally; five PostgreSQL databases hold state</title>
@@ -99,8 +100,9 @@ description: Solution architect in regulated banking. AI evaluation harnesses, c
       <li><b>Rail failure</b> releases the hold and returns the source balance untouched. <a href="https://github.com/rezkyauliapratama/payment-portfolio/blob/main/docs/demo-recording-2026-12-22.log" rel="noopener">recording</a></li>
       <li><b>Ledger outage</b> after a successful rail leg triggers credit rollback and a compensated state. <a href="https://github.com/rezkyauliapratama/payment-portfolio/blob/main/docs/demo-recording-2026-12-22.log" rel="noopener">recording</a></li>
       <li><b>Deterministic state:</b> one reset command reproduces byte-identical seed data, verified by row-hash comparison. <a href="https://github.com/rezkyauliapratama/payment-portfolio/blob/main/scripts/demo-reset.sh" rel="noopener">seed scripts</a></li>
-      <li><b>Decisions in writing:</b> seven architecture decision records document scope and trade-offs. <a href="https://github.com/rezkyauliapratama/payment-portfolio/tree/main/docs/adr" rel="noopener">ADR index</a></li>
+      <li><b>Decisions in writing:</b> eight architecture decision records document scope and trade-offs, including the AI boundary. <a href="https://github.com/rezkyauliapratama/payment-portfolio/tree/main/docs/adr" rel="noopener">ADR index</a></li>
       <li><b>Contracts published:</b> OpenAPI 3.0 specs for all six HTTP services, validated with openapi-spec-validator. <a href="https://github.com/rezkyauliapratama/payment-portfolio/tree/main/docs/openapi" rel="noopener">spec index</a></li>
+      <li><b>AI boundary in writing:</b> ADR-003 keeps approve and deny deterministic; the LLM explains review-queue items and never sits on the decision path. <a href="https://github.com/rezkyauliapratama/payment-portfolio/blob/main/docs/adr/ADR-003-llm-explains-never-decides.md" rel="noopener">ADR-003</a></li>
     </ul>
     <p class="lede">Run it yourself: clone, copy the environment template, run the reset script, run the demo script. <a href="https://github.com/rezkyauliapratama/payment-portfolio" rel="noopener">repo</a> · <a href="https://github.com/rezkyauliapratama/payment-portfolio#readme" rel="noopener">README</a> · <a href="https://github.com/rezkyauliapratama/payment-portfolio/releases/tag/v1.0.0" rel="noopener">release v1.0.0</a></p>
   </section>
