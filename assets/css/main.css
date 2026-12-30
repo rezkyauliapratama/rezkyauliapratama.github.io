@@ -179,7 +179,7 @@ article h1 { font-size: 36px; line-height: 1.18; letter-spacing: -.015em; margin
 /* ===== homepage ===== */
 .home { max-width: 1000px; margin: 0 auto; padding: 0 28px 40px; }
 .hero-home { padding: 64px 0 8px; }
-.chip { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 5px 12px; background: var(--accent-soft); }
+.chip { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-family: var(--mono); font-size: 12px; line-height: 2.1; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 5px 12px; background: var(--accent-soft); }
 .hero-home h1 { font-size: 44px; line-height: 1.12; letter-spacing: -.02em; margin: 18px 0 14px; }
 .hero-home .tag { font-size: 17px; color: var(--muted); max-width: 680px; margin: 0 0 14px; }
 .cta { display: flex; gap: 10px; margin: 22px 0 30px; flex-wrap: wrap; }
